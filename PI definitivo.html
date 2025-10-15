@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Desafio de Educação Financeira — Nível Médio</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --secondary: #1e40af;
+      --bg: #f1f5f9;
+      --text: #1e293b;
+      --card-bg: #ffffff;
+      --shadow: rgba(0, 0, 0, 0.08);
+    }
+
+    body {
+      font-family: 'Poppins', Arial, sans-serif;
+      background: var(--bg);
+      margin: 0;
+      padding: 0;
+      color: var(--text);
+    }
+
+    header {
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      color: white;
+      text-align: center;
+      padding: 30px 20px;
+      box-shadow: 0 2px 8px var(--shadow);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+      letter-spacing: 1px;
+    }
+
+    .container {
+      max-width: 800px;
+      background: var(--card-bg);
+      margin: 40px auto;
+      padding: 30px 40px;
+      border-radius: 16px;
+      box-shadow: 0 6px 16px var(--shadow);
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 14px;
+      background: #e2e8f0;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 25px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      transition: width 0.4s ease;
+    }
+
+    .question {
+      margin-bottom: 25px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .question p {
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+    }
+
+    .options label {
+      display: block;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+      transition: 0.3s ease;
+      cursor: pointer;
+    }
+
+    .options label:hover {
+      background: #e0f2fe;
+      border-color: var(--primary);
+    }
+
+    input[type="radio"] {
+      accent-color: var(--primary);
+      margin-right: 8px;
+    }
+
+    button {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s ease;
+      display: block;
+      margin: 25px auto 0;
+    }
+
+    button:hover {
+      background: var(--secondary);
+    }
+
+    #result {
+      text-align: center;
+      margin-top: 30px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      background: #e0f2fe;
+      padding: 15px;
+      border-radius: 10px;
+      color: var(--secondary);
+    }
+
+    .answers {
+      background: #f9fafb;
+      border: 1px solid #cbd5e1;
+      padding: 20px;
+      border-radius: 10px;
+      margin-top: 25px;
+    }
+
+    .answers h3 {
+      margin-top: 0;
+      color: var(--primary);
+    }
+
+    .answers p {
+      margin: 6px 0;
+    }
+
+    footer {
+      text-align: center;
+      color: #64748b;
+      font-size: 0.9rem;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>💰 Desafio de Educação Financeira</h1>
+    <p>Teste seus conhecimentos e descubra o quanto você entende de finanças pessoais!</p>
+  </header>
+
+  <div class="container">
+    <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+
+    <form id="quizForm">
+      <div class="question">
+        <p>1. Qual é a principal função de um orçamento pessoal?</p>
+        <div class="options">
+          <label><input type="radio" name="q1" value="a"> Controlar entradas e saídas de dinheiro para equilibrar as finanças</label>
+          <label><input type="radio" name="q1" value="b"> Gastar o máximo possível todo mês</label>
+          <label><input type="radio" name="q1" value="c"> Comprar produtos em promoção</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <p>2. Qual é o primeiro passo para começar a investir?</p>
+        <div class="options">
+          <label><input type="radio" name="q2" value="a"> Pagar dívidas e criar uma reserva de emergência</label>
+          <label><input type="radio" name="q2" value="b"> Escolher uma ação da bolsa aleatoriamente</label>
+          <label><input type="radio" name="q2" value="c"> Comprar o item mais caro do mercado</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <p>3. O que é taxa de juros?</p>
+        <div class="options">
+          <label><input type="radio" name="q3" value="a"> Um imposto cobrado pelo governo</label>
+          <label><input type="radio" name="q3" value="b"> O valor pago pelo uso de um dinheiro emprestado ou o ganho de um investimento</label>
+          <label><input type="radio" name="q3" value="c"> Um desconto oferecido em compras à vista</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <p>4. Qual é a vantagem de investir em diferentes tipos de aplicações?</p>
+        <div class="options">
+          <label><input type="radio" name="q4" value="a"> Aumentar o risco do investimento</label>
+          <label><input type="radio" name="q4" value="b"> Reduzir os riscos e aproveitar diferentes oportunidades de rendimento</label>
+          <label><input type="radio" name="q4" value="c"> Focar todo o dinheiro em um só tipo de investimento</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <p>5. O que significa viver dentro do seu padrão financeiro?</p>
+        <div class="options">
+          <label><input type="radio" name="q5" value="a"> Gastar mais do que ganha usando crédito</label>
+          <label><input type="radio" name="q5" value="b"> Ajustar os gastos de acordo com a renda disponível</label>
+          <label><input type="radio" name="q5" value="c"> Evitar qualquer tipo de despesa</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <p>6. Qual é o principal objetivo de uma reserva de emergência?</p>
+        <div class="options">
+          <label><input type="radio" name="q6" value="a"> Financiar viagens e lazer</label>
+          <label><input type="radio" name="q6" value="b"> Cobrir despesas inesperadas sem precisar fazer dívidas</label>
+          <label><input type="radio" name="q6" value="c"> Aumentar o limite do cartão de crédito</label>
+        </div>
+      </div>
+
+      <button type="button" onclick="checkAnswers()">Enviar Respostas</button>
+    </form>
+
+    <div id="result"></div>
+    <div id="answers" class="answers" style="display:none"></div>
+  </div>
+
+  <footer>
+    © 2025 Desafio de Educação Financeira — Protótipo Educacional
+  </footer>
+
+  <script>
+    const correctAnswers = ['a','a','b','b','b','b'];
+    const progress = document.getElementById('progressFill');
+    const total = 6;
+
+    document.querySelectorAll('input[type=radio]').forEach(input => {
+      input.addEventListener('change', updateProgress);
+    });
+
+    function updateProgress() {
+      const answered = document.querySelectorAll('input[type=radio]:checked').length;
+      const percent = (answered / total) * 100;
+      progress.style.width = percent + '%';
+    }
+
+    function checkAnswers() {
+      let score = 0;
+      for (let i = 1; i <= 6; i++) {
+        const question = document.querySelector(`input[name=q${i}]:checked`);
+        if (question && question.value === correctAnswers[i-1]) {
+          score++;
+        }
+      }
+
+      let message = '';
+      if (score === 6) message = 'Excelente! Você tem ótimo conhecimento financeiro! 🏆';
+      else if (score >= 4) message = 'Muito bom! Continue estudando para melhorar ainda mais! 💪';
+      else if (score >= 2) message = 'Razoável. Vale revisar alguns conceitos sobre finanças pessoais. 💡';
+      else message = 'Precisa melhorar. Que tal aprender mais sobre educação financeira? 📘';
+
+      document.getElementById('result').innerHTML = `Você acertou <strong>${score}</strong> de 6 perguntas.<br>${message}`;
+
+      const ans = document.getElementById('answers');
+      ans.style.display = 'block';
+      ans.innerHTML = `<h3>Respostas corretas:</h3>
+        <p>1️⃣ Controlar entradas e saídas de dinheiro para equilibrar as finanças</p>
+        <p>2️⃣ Pagar dívidas e criar uma reserva de emergência</p>
+        <p>3️⃣ O valor pago pelo uso de um dinheiro emprestado ou o ganho de um investimento</p>
+        <p>4️⃣ Reduzir os riscos e aproveitar diferentes oportunidades de rendimento</p>
+        <p>5️⃣ Ajustar os gastos de acordo com a renda disponível</p>
+        <p>6️⃣ Cobrir despesas inesperadas sem precisar fazer dívidas</p>`;
+    }
+  </script>
+</body>
+</html>
